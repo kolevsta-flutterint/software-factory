@@ -20,6 +20,21 @@ implemented. Use repository checks and human review independently.
    explicit skill invocation. In Copilot agent mode, ask it to use the
    `factory` skill; if discovery is unavailable, ask it to read
    `.claude/skills/factory/SKILL.md` and this guide.
+   For architecture work, also provide the application type, functional
+   requirements, expected and peak load, performance and availability
+   targets, data volume and growth, and relevant security, operational and
+   technology constraints where applicable. Start with
+   `software-architect-advanced`, reusing known answers and asking focused
+   questions about missing material inputs. If those inputs are unavailable,
+   record them and a prioritized, task-specific list of questions in
+   `architecture.md` and any separately requested result file. Identify who
+   can answer and how the answers could affect the design. Then use
+   `software-architect-simple` for a clearly labeled preliminary sketch,
+   options, risks and assumptions, and record the sketch in `architecture.md`.
+   Mark the architecture stage blocked in `task.md` and return to
+   `software-architect-advanced` when material inputs are available. The simple
+   skill does not replace the architecture stage or unblock dependent stages
+   without the necessary inputs and approvals.
 3. Choose a unique, filesystem-safe task ID. Create
    `docs/factory/tasks/<task-id>/` in the target repository only if that is an
    approved location for the information; otherwise use an approved private
@@ -51,7 +66,7 @@ in `docs/factory/specs/`. A Jira ticket can be linked or summarized in
 | Stage | Skill | Report | Minimum result before the next stage |
 | --- | --- | --- | --- |
 | research | `core-research` | `research.md` | Relevant evidence, sources and unknowns, or a reason no further research is needed. |
-| architecture | `software-architect` | `architecture.md` | Design and tradeoffs, or a reason no design change is needed; material decisions approved. |
+| architecture | `software-architect-advanced` | `architecture.md` | Design and tradeoffs, or a reason no design change is needed; material decisions approved. |
 | planning | `task-planner` | `plan.md` | Ordered steps and acceptance-criteria-to-verification mapping. |
 | development | `software-developer` | `development.md` | Candidate implementation, relevant documentation, tests and local check results. |
 | security | `security-engineer` | `security.md` | Review scope, findings and dispositions, checks and limitations. |

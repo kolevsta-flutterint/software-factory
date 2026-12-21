@@ -98,7 +98,7 @@ docs/
   skills/
     factory/                    # Coordinator; name is a proposal
     core-research/
-    software-architect/
+    software-architect-advanced/
     task-planner/
     software-developer/
     security-engineer/
@@ -138,7 +138,7 @@ whose evidence is invalidated.
 | --- | --- | --- | --- |
 | 0 | `factory` coordinator / intake | Read the task and repository context, identify constraints, ask for missing decisions, and choose a proportionate workflow. | Task brief, acceptance criteria, approved scope, risk level, source references, and baseline Git state. Stop if requirements or permissions are insufficient. |
 | 1 | `core-research` | Find relevant project code, prior art, reliable external sources when needed, and unknowns. Separate facts from assumptions. | Relevant paths and source links, dates or versions where important, findings and unresolved questions; or a reason no further research is needed. |
-| 2 | `software-architect` | Assess system boundaries, interfaces, data, failure modes, security and operational impact; compare realistic alternatives. | Proportionate design or an explicit no-design-change decision; record tradeoffs and decisions needing approval. |
+| 2 | `software-architect-advanced` | Assess system boundaries, interfaces, data, failure modes, security and operational impact; compare realistic alternatives. | Proportionate design or an explicit no-design-change decision; record tradeoffs and decisions needing approval. |
 | 3 | `task-planner` | Turn the agreed scope and architecture into ordered changes and verification steps. | Implementation plan, dependencies, affected surfaces, acceptance-criteria-to-test mapping, risks, and rollback considerations. Obtain approval for material decisions. |
 | 4 | `software-developer` | Implement the approved change, respecting existing conventions and unrelated work; update directly affected documentation. | Reviewable code, behavior-preserving changes where intended, local checks and a summary of deviations or blockers. |
 | 5 | `security-engineer` | Review the change and relevant trust boundaries, dependencies, permissions, secrets handling, and misuse cases; run available applicable scans. | Findings with severity, confidence, location, impact, and disposition; record tools, scope, and unavailable checks. Fix or obtain an authorized, documented risk acceptance before progressing. |

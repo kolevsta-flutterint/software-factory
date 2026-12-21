@@ -21,7 +21,7 @@ instructions, not a program that can guarantee stage execution.
    | Stage | Skill |
    | --- | --- |
    | research | `core-research` |
-   | architecture | `software-architect` |
+   | architecture | `software-architect-advanced` |
    | planning | `task-planner` |
    | development | `software-developer` |
    | security | `security-engineer` |
@@ -31,14 +31,27 @@ instructions, not a program that can guarantee stage execution.
    | final-verification | `ship` |
    | ship | `ship` |
 
-3. Use the statuses and evidence contract in the workflow. A stage may be
+3. When architecture is needed, start with `software-architect-advanced`.
+   Reuse known answers and ask focused questions about missing material
+   requirements. If the necessary information is not available, record the
+   missing inputs and a prioritized, task-specific list of questions for
+   exploration and information gathering in `architecture.md` and, if
+   requested, the separate result file. Identify who can answer and how each
+   answer could affect the design. Then use `software-architect-simple` to
+   provide a preliminary sketch, options, risks and assumptions without inventing
+   requirements or approving a design. Record the sketch in
+   `architecture.md` and clearly label it preliminary.
+   Mark the architecture stage blocked in `task.md` and do not proceed to
+   dependent factory stages until material inputs and approvals are available;
+   return to `software-architect-advanced` when they are.
+4. Use the statuses and evidence contract in the workflow. A stage may be
    `not-applicable` only with a specific reason and any required approval.
    Record blockers, failures, unavailable tools and decisions honestly. Do not
    advance past an unresolved blocker.
-4. If a finding requires a change, return to the earliest affected stage and
+5. If a finding requires a change, return to the earliest affected stage and
    invalidate and repeat affected downstream work in order. Never present
    checks against an earlier version as evidence for the final candidate.
-5. Before any commit, require explicit user authorization and follow the ship
+6. Before any commit, require explicit user authorization and follow the ship
    skill. Do not push, open a PR, merge, deploy, or modify Jira without
    separate authorization. Report the outcome, evidence and remaining risks.
 
